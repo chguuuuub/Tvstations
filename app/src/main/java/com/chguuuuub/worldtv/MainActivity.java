@@ -80,7 +80,7 @@ public class MainActivity extends Activity {
         }
     }
     @Override public void onBackPressed() {
-        if (customView != null) { ((WebChromeClient)webView.getWebChromeClient()).onHideCustomView(); return; }
+        if (customView != null) { root.removeView(customView); customView = null; webView.setVisibility(View.VISIBLE); getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_VISIBLE); if (customViewCallback != null) customViewCallback.onCustomViewHidden(); return; }
         if (webView.canGoBack()) webView.goBack(); else super.onBackPressed();
     }
     @Override protected void onDestroy() { if (webView != null) webView.destroy(); super.onDestroy(); }
